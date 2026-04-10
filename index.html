@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presh Unisex Clothings | FAQ Support</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            border: 1px solid #eaeaea;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #111;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .chat-header p {
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Chat Bubbles */
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .bot-msg {
+            background-color: #eef2f5;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            background-color: #111;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .options-area {
+            padding: 20px;
+            background: #ffffff;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            border-radius: 20px;
+            color: #333;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .faq-btn:hover {
+            background: #f4f4f4;
+            border-color: #ccc;
+        }
+
+        .dropdown-btn {
+            background: #111;
+            color: #fff;
+            border: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .dropdown-btn:hover {
+            background: #333;
+        }
+
+        .hidden-options {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Presh Unisex Clothings</h2>
+            <p>Automated FAQ Assistant</p>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-msg">
+                Welcome to Presh Unisex Clothings! Tap a question below, and I'll get you an answer right away.
+            </div>
+        </div>
+
+        <div class="options-area">
+            <div class="btn-group" id="visibleQuestions">
+                <button class="faq-btn" onclick="askQuestion('How fast is delivery?')">How fast is delivery?</button>
+                <button class="faq-btn" onclick="askQuestion('What is your return policy?')">What is your return policy?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you offer sizing guides?')">Do you offer sizing guides?</button>
+                
+                <button class="faq-btn dropdown-btn" id="toggleMoreBtn" onclick="toggleMoreQuestions()">See More Questions ▼</button>
+            </div>
+
+            <div class="hidden-options" id="hiddenQuestions">
+                <button class="faq-btn" onclick="askQuestion('Do you ship internationally?')">Do you ship internationally?</button>
+                <button class="faq-btn" onclick="askQuestion('Can I track my order?')">Can I track my order?</button>
+                <button class="faq-btn" onclick="askQuestion('What payment methods are accepted?')">What payment methods are accepted?</button>
+                <button class="faq-btn" onclick="askQuestion('Are your clothes true to size?')">Are your clothes true to size?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you restock sold-out items?')">Do you restock sold-out items?</button>
+                <button class="faq-btn" onclick="askQuestion('Can I modify my order?')">Can I modify my order?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you have a physical store?')">Do you have a physical store?</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const faqData = {
+            "How fast is delivery?": [
+                "We deliver within 2-3 business days nationwide.",
+                "Standard shipping usually takes about 48 to 72 hours!",
+                "Expect your fresh fits to arrive at your door in 2-3 working days."
+            ],
+            "What is your return policy?": [
+                "You can return items within 7 days of delivery, provided they are unworn.",
+                "We accept returns within a week of purchase with the tags still attached.",
+                "Not feeling the fit? Send it back within 7 days for a full refund!"
+            ],
+            "Do you offer sizing guides?": [
+                "Yes, just click the 'Size Guide' link on any product page.",
+                "We sure do! Every clothing item features a detailed measurement chart.",
+                "Absolutely. Our sizing charts will help you find the perfect fit."
+            ],
+            "Do you ship internationally?": [
+                "Currently, we only ship within the country. Global shipping is coming soon!",
+                "We focus on local deliveries right now, but we are working on international logistics.",
+                "Not yet! We are keeping things domestic for now to ensure fast delivery times."
+            ],
+            "Can I track my order?": [
+                "Yes! You will receive a tracking link via email once your order ships.",
+                "Absolutely. A tracking number is sent to your inbox the moment the package leaves us.",
+                "Of course! Check your email for real-time tracking updates after purchase."
+            ],
+            "What payment methods are accepted?": [
+                "We accept all major credit cards, debit cards, and bank transfers.",
+                "You can pay securely via Card, USSD, or direct Bank Transfer.",
+                "Our secure checkout supports Visa, Mastercard, and direct transfers."
+            ],
+            "Are your clothes true to size?": [
+                "Yes, our garments are tailored to standard sizing conventions.",
+                "They are! But if you prefer an oversized look, we recommend sizing up.",
+                "True to size for a standard fit. Check the size chart to be 100% sure!"
+            ],
+            "Do you restock sold-out items?": [
+                "Popular items usually return within 2 weeks. Sign up for restock alerts!",
+                "We often bring back bestsellers. Keep an eye on our social media.",
+                "It depends on the collection, but our staples are restocked monthly."
+            ],
+            "Can I modify my order?": [
+                "You can change your order within 1 hour of placing it by contacting support.",
+                "If it hasn't shipped yet, send us a quick email and we will adjust it.",
+                "Modifications are allowed strictly within the first hour of purchase."
+            ],
+            "Do you have a physical store?": [
+                "We are 100% online right now to keep our prices as competitive as possible.",
+                "Presh Unisex Clothings operates exclusively as an e-commerce brand.",
+                "No physical locations yet! Our entire catalog is available online."
+            ]
+        };
+
+        const chatBox = document.getElementById("chatBox");
+
+        // Function to handle when a user clicks a question
+        function askQuestion(question) {
+            // 1. Add User's Question Bubble
+            const userBubble = document.createElement("div");
+            userBubble.className = "message user-msg";
+            userBubble.innerText = question;
+            chatBox.appendChild(userBubble);
+
+            setTimeout(() => {
+
+                const answersArray = faqData[question];
+
+                const randomIndex = Math.floor(Math.random() * answersArray.length);
+                const botResponse = answersArray[randomIndex];
+                const botBubble = document.createElement("div");
+                botBubble.className = "message bot-msg";
+                botBubble.innerText = botResponse;
+                chatBox.appendChild(botBubble);
+
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1600);
+        }
+
+        function toggleMoreQuestions() {
+            const hiddenDiv = document.getElementById("hiddenQuestions");
+            const toggleBtn = document.getElementById("toggleMoreBtn");
+
+            if (hiddenDiv.style.display === "flex") {
+                hiddenDiv.style.display = "none";
+                toggleBtn.innerText = "See More Questions ▼";
+            } else {
+                hiddenDiv.style.display = "flex";
+                toggleBtn.innerText = "Hide Questions ▲";
+            }
+        }
+    </script>
+</body>
+</html>
